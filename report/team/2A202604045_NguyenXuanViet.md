@@ -6,21 +6,24 @@
 
 ## Việc đã thực hiện
 
-- Phụ trách chặng T5 (phút 90–110): giữ [ket-qua/fixes.csv](../../ket-qua/fixes.csv), gồm 25 thao tác trên giới hạn 30 (còn dư 5 thao tác).
-  - 3 thao tác `delete_label`: xóa các đoạn hộp "ma" trên 3 sequence (`sequence_01`, `sequence_03`, `sequence_04`), điều kiện LiDAR `pts<=1` và `dist<35m`.
-  - 22 thao tác `set_size`: đặt lại kích thước hộp theo trung vị kích thước của từng track, chỉ tính các frame có `pts>=5`. Các track nằm trên 5 sequence.
-- Quy tắc sửa nhãn trung thực: chỉ dùng bằng chứng LiDAR của chính nhãn. Không dùng kết quả khớp (match) của v2 để quyết định sửa, vì làm vậy sẽ đưa thông tin của mô hình vào nhãn chuẩn.
-- Đưa căn cứ sửa nhãn vào mục "Căn cứ sửa nhãn" của [report/team/group_report.md](group_report.md). Phần này đối chiếu với nhóm lỗi LBL trong triage (10/40 episode mẫu).
-- Phối hợp với Điều phối để chạy bộ kiểm tra định dạng `fixes.csv` trước mốc phút 110.
+- Phụ trách chặng T5 (phút 90–110): giữ [ket-qua/fixes.csv](../../ket-qua/fixes.csv), gồm **25/30** thao tác, trải trên 5 sequence (`seq_01: 9`, `seq_02: 5`, `seq_03: 4`, `seq_04: 5`, `seq_05: 2`).
+  - **3 thao tác `delete_label`:** xóa các đoạn hộp ma trên `sequence_01`, `sequence_03`, `sequence_04`. Điều kiện LiDAR là `pts <= 1` và `dist < 35 m`.
+  - **22 thao tác `set_size`:** đặt lại kích thước `(l, w, h)` cho các track có nhãn nhảy diện tích `lab_size_jump >= 1,55 m²` (lớn nhất `11,27 m²`). Giá trị lấy theo trung vị kích thước của chính track, chỉ tính các frame có `pts >= 5`.
+- Quy tắc sửa nhãn trung thực: chỉ dùng bằng chứng LiDAR của chính nhãn, không dùng match của v2 để chọn thao tác. Làm vậy tránh đưa thông tin của mô hình đang được đánh giá vào nhãn chuẩn.
+- Ghi căn cứ sửa nhãn vào mục "Căn cứ sửa nhãn" của [group_report.md](group_report.md), kể cả phần `fixes.csv` không sửa được. Đó là 2 episode `fp` gán `LBL`, vật thể thật có `pts_med = 312,5–1169,0` nhưng thiếu hộp nhãn. Tập thao tác không hỗ trợ thêm hộp mới, nên nhóm đề xuất gán lại trên CVAT.
 
 ## Kiểm chứng và điều đã học
 
-- **Kết quả đã kiểm:** `fixes.csv` đạt 25/30 thao tác. Cả 25 thao tác đều có căn cứ LiDAR (3/3 `delete_label` thỏa `pts<=1` và `dist<35m`; 22/22 `set_size` lấy trung vị kích thước từ các frame `pts>=5`). Nhóm cũng phát hiện từ 22 track trở lên có nhảy kích thước nhãn `lab_size_jump >= 1.55 m²`.
-- **Cách kiểm:** chạy bộ kiểm tra `d28_validate_fixes.py` và `error_triage.html` để xác nhận định dạng thao tác, số thao tác không vượt 30 và mọi dòng đều có bằng chứng. Sau đó so lại từng dòng với số liệu `pts` và `dist` của track tương ứng.
-- **Điều đã học:** lỗi nhãn và lỗi mô hình dễ lẫn vào nhau. Recall gộp giảm 3.59 điểm phần trăm (83.38% → 79.78%, tức 5683/6816 → 5438/6816) và IDSW tăng từ 49 lên 94, nên v2 có vấn đề thật ở tracker. Nhưng một phần "bỏ sót" nằm ở nhãn nhiễu (hộp ma, kích thước nhảy). Vì vậy phải làm sạch nhãn bằng bằng chứng độc lập với v2 trước khi đo lại mô hình, không thì kết luận về v2 bị lệch. Nhóm cũng chưa đủ chứng cứ để quy phần suy giảm recall cho từng nguyên nhân, nên chỉ nêu điều kiện gỡ Hold chứ không gán tỷ lệ.
+- **Kết quả đã kiểm:** `python scripts/d28_validate_fixes.py` in `PASS: ket-qua\fixes.csv (25/30 ops, with student_pack)`. Báo cáo nhóm ghi `0` lỗi định dạng hoặc xung đột khi dry-run. Cả 3/3 `delete_label` và 22/22 `set_size` đều có căn cứ LiDAR. Phân bổ theo sequence ở trên khớp với số trong `group_report.md` và `decision.md`.
+- **Cách kiểm:** chạy validator ở trên, rồi đối chiếu từng dòng của `fixes.csv` với số `pts` và `dist` của track tương ứng. Tôi cũng đếm lại số thao tác theo sequence.
+- **Điều đã học:**
+  - Sửa nhãn chỉ giải thích được một phần suy giảm. Recall gộp giảm `-3,59` đpt (`83,38%` → `79,78%`, tức `5683/6816` → `5438/6816`). Riêng **Class 5** tụt `-40,2` đpt (`441/522` → `231/522`) và chiếm `210/245 = 85,7%` số TP bị mất. IDSW tăng `49 → 94`. Đây là lỗi của mô hình, không thể sửa bằng nhãn.
+  - Mẫu 40/1009 episode chỉ mô tả v2 và được lấy mẫu có ưu tiên, nên nhóm chưa đủ chứng cứ để quy tỷ trọng suy giảm cho từng nguyên nhân (`MDL=21`, `LBL=10`, `PRC=6`, `SNS=3`). Vì thế nên làm sạch nhãn bằng bằng chứng độc lập với v2 rồi chạy lại đánh giá ghép cặp v1/v2.
+  - `fixes.csv` có giới hạn rõ: chỉ xóa hoặc đổi kích thước, không thêm hộp thiếu. Lỗi thiếu nhãn phải xử lý ở bước QC riêng.
+- **Chưa có kết quả:** mức cải thiện chất lượng nhãn đang chờ coach chấm sau mốc phút 110.
 
 ## Exit ticket (3 câu)
 
 1. **Điều quan trọng nhất khi sửa nhãn là gì?** Mỗi thao tác phải có bằng chứng LiDAR của chính nhãn (`pts`, `dist`, kích thước theo track), và không được dựa vào prediction của mô hình đang đánh giá.
-2. **Vì sao không dùng match của v2 để sửa nhãn?** Vì sẽ rò rỉ thông tin mô hình vào nhãn chuẩn, làm số đo recall sau sửa tốt lên giả tạo.
-3. **Quyết định của nhóm với v2 và vì sao?** `Hold`: recall gộp giảm 3.59 pp (83.38% → 79.78%), recall có trọng số giảm 1.75 pp (83.22% → 81.47%), IDSW tăng 49 → 94. Điều kiện gỡ Hold là giảm IDSW về ≤49, chạy lại eval trên nhãn đã làm sạch và đạt weighted recall ≥83.2%.
+2. **Vì sao không dùng match của v2 để sửa nhãn?** Vì sẽ rò rỉ thông tin mô hình vào nhãn chuẩn, làm recall sau sửa tốt lên giả tạo.
+3. **Quyết định của nhóm với v2 và vì sao?** `Hold`: recall gộp giảm `3,59` đpt (`83,38%` → `79,78%`), recall có trọng số giảm `1,75` đpt (`83,22%` → `81,47%`), IDSW tăng `49 → 94`, riêng Class 5 tụt `40,2` đpt. Điều kiện gỡ Hold: IDSW `<= 49`, chạy lại đánh giá trên nhãn đã làm sạch, và weighted recall `>= 83,2%`.
