@@ -457,8 +457,9 @@ def build_ssot_from_artifacts(root: Path) -> dict[str, Any]:
                 "python src/tinh-nang/temporal_label_auditor.py --demo-synthetic"
             ),
             "before_after": (
-                "Synthetic benchmark: 8.37 ms cho 6 hộp/1 track (gắn cờ 4 frame dị thường: 1 low_support, 2 size_jump, 2 yaw_flip, 1 gap); "
-                "xếp hạng 5/30 thao tác sửa, dry-run valid=True, xử lý 2/2 dị thường hình học."
+                "Trên student_pack (5 seq): quét 6816 hộp / 1763 track trong 339.5 ms, gắn cờ 1062 track & 2078 frame "
+                "(888 low_support <8 pts, 398 size_jump, 137 yaw_flip, 1013 gap_discontinuity); đề xuất 30/30 thao tác, "
+                "dry-run valid=True, xử lý 51 dị thường. Thủ công: xem lần lượt 1009 episode trong error_triage.html."
             ),
             "limits": "Chạy hoàn toàn offline qua CLI/JSON, chưa nhúng trực tiếp thành plugin UI bên trong server CVAT.",
         },
