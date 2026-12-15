@@ -342,6 +342,10 @@ def build_ssot_from_artifacts(root: Path) -> dict[str, Any]:
     tp_drop = v1_p["tp"] - v2_p["tp"]
     c5 = cls_map.get(5, (0, 0, 1))
     c5_drop = c5[0] - c5[1]
+    c14_v1 = sum(v[0] for c, v in cls_map.items() if c != 5)
+    c14_v2 = sum(v[1] for c, v in cls_map.items() if c != 5)
+    c14_gt = sum(v[2] for c, v in cls_map.items() if c != 5)
+    c14_dpp = (c14_v2 / c14_gt - c14_v1 / c14_gt) * 100.0 if c14_gt else 0.0
 
     # Pick concrete quantitative evidence highlights from triage.json
     def _count_type_str(rc: str) -> str:
@@ -375,8 +379,8 @@ def build_ssot_from_artifacts(root: Path) -> dict[str, Any]:
         "metrics": metrics,
         "slices": {"rows": slice_rows},
         "temporal": {
-            "sequence_position": pos_summary,
-            "ego_gaps": gap_summary + " (12 khoảng đứt ego trên 5 sequence; cụm co_eps=26–115 ở seq_03..04).",
+            "sequence_position": pos_summary + " (xu hướng giảm dần có sẵn từ v1).",
+            "ego_gaps": gap_summary + " (-3.7 vs -3.6 đpt → PRC không giải thích phần suy giảm gộp; cụm co_eps=26–115 tại seq_03..04).",
         },
         "triage": {
             "n_total": sample_data.get("n_episodes_total", 0),
@@ -417,7 +421,7 @@ def build_ssot_from_artifacts(root: Path) -> dict[str, Any]:
         "findings": [
             {
                 "root_cause": "MDL — Detector Class 5 & Tracker v2",
-                "evidence": f"Class 5 tụt -40.2 đpt ({c5[0]}/{c5[2]}→{c5[1]}/{c5[2]}, {c5_drop}/{tp_drop} TP mất); 10–20m tụt -8.4 đpt; IDSW {v1_p['idsw']}→{v2_p['idsw']}; MDL={rc_counts['MDL']}/40.",
+                "evidence": f"Class 5 tụt -40.2 đpt ({c5[0]}/{c5[2]}→{c5[1]}/{c5[2]}, {c5_drop}/{tp_drop} TP mất; bỏ Class 5 còn {c14_dpp:+.1f} đpt); 10–20m -8.4 đpt; IDSW {v1_p['idsw']}→{v2_p['idsw']}; MDL={rc_counts['MDL']}/40.",
                 "recommendation": "Rework head/ngưỡng Class 5 & association tracker v2 (đưa IDSW <= 49).",
                 "priority": "Cao",
             },
@@ -663,7 +667,7 @@ def render_present_pdf_matplotlib(ssot: dict[str, Any], out_pdf: Path) -> None:
         # =====================================================================
         fig, ax = new_slide(
             "3. Phân tích cắt lát & theo thời gian (v1 vs v2)",
-            "Class 5 gánh 85.7% tổng lượng TP bị mất; lát < 8 điểm LiDAR thấp ở cả hai bản",
+            "Class 5 gánh 85.7% lượng TP mất (bỏ Class 5 chỉ giảm -0.6 đpt: 5242→5207/6294); lát < 8 điểm thấp ở cả 2 bản",
             "3/5",
         )
         cls_slices = [r for r in slices if re.fullmatch(r"Class\s+\d+", r.get("name", ""))]
