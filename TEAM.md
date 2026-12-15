@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28
 
-- Tên nhóm
-- Mã nhóm dùng cho evalkit và giao diện
+- Tên nhóm: `VietThinhHungLong`
+- Mã nhóm dùng cho evalkit và giao diện: `VIETTHINHHUNGLONG`
 
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Trần Thành Hùng | 2A202603247 | Trưởng đánh giá (T2–T3) | Chạy `evalkit`, giữ `metrics_repro.md` và `slices.md`; mọi số đều có tử số và mẫu số |
+| Bùi Văn Thịnh | 2A202604040 | Trưởng phân loại (T4) | Giữ `triage.json`; mỗi nguyên nhân gốc có bằng chứng bằng số |
+| Nguyễn Xuân Việt | 2A202604045 | Trưởng sửa nhãn (T5) | Giữ `fixes.csv`; mỗi thao tác sửa có bằng chứng LiDAR ghi kèm |
+| Trần Nguyễn Phi Long | 2A202604058 | Trưởng báo cáo (T6) | Giữ `report/team/group_report.md`, `decision.md`, `present.pdf` |
+| Phạm Phú Nguyễn Hưng | 2A202604062 | Điều phối (cả buổi) | Giữ giờ, kiểm mốc nộp và tag, giữ quy tắc bảo mật dữ liệu |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |

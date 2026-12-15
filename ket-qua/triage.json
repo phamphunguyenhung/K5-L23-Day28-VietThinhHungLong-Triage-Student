@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "02-id-L1313-46",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=21.0, lab_size_jump=0.29m2, lab_yaw_jump=21.0deg, dist=40.5m"
+  },
+  {
+    "ep": "05-yaw-L1184-6",
+    "root_cause": "MDL",
+    "evidence": "yaw: pts_med=11.5, lab_size_jump=0.32m2, lab_yaw_jump=10.0deg, iou=0.75, score=0.58"
+  },
+  {
+    "ep": "03-id-L1353-47",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=20.0, lab_size_jump=0.10m2, lab_yaw_jump=5.1deg, dist=35.6m"
+  },
+  {
+    "ep": "02-id-P20026-3",
+    "root_cause": "LBL",
+    "evidence": "id: side=P, pts_med=33.0>=5, other_ids=2, dist=29.7m"
+  },
+  {
+    "ep": "01-id-L1350-40",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=94.0, lab_size_jump=0.68m2, lab_yaw_jump=2.2deg, dist=42.2m"
+  },
+  {
+    "ep": "02-yaw-L1142-6",
+    "root_cause": "MDL",
+    "evidence": "yaw: pts_med=37.0, lab_size_jump=0.34m2, lab_yaw_jump=8.7deg, iou=0.80, score=0.81"
+  },
+  {
+    "ep": "04-cls-L1268-20",
+    "root_cause": "LBL",
+    "evidence": "cls: lab_size_jump=1.39m2, lab_yaw_jump=175.3deg, pts_med=147.0, iou=0.84"
+  },
+  {
+    "ep": "01-id-L1106-55",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=1448.0, lab_size_jump=0.63m2, lab_yaw_jump=1.2deg, dist=6.8m"
+  },
+  {
+    "ep": "05-cls-L1471-39",
+    "root_cause": "LBL",
+    "evidence": "cls: lab_size_jump=1.79m2, lab_yaw_jump=1.1deg, pts_med=387.0, iou=0.71"
+  },
+  {
+    "ep": "04-size-L1200-7",
+    "root_cause": "PRC",
+    "evidence": "near_gap=True, co_eps=2, type=size, pts_med=787.0, dist=25.1m"
+  },
+  {
+    "ep": "05-cls-L1447-33",
+    "root_cause": "MDL",
+    "evidence": "cls: pts_med=62.0, lab_size_jump=1.08m2, lab_yaw_jump=3.2deg, iou=0.83, score=0.85"
+  },
+  {
+    "ep": "01-id-L1379-50",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=6.0, lab_size_jump=0.05m2, lab_yaw_jump=1.5deg, dist=37.5m"
+  },
+  {
+    "ep": "01-id-L1106-26",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=89.0, lab_size_jump=0.82m2, lab_yaw_jump=3.3deg, dist=35.8m"
+  },
+  {
+    "ep": "04-id-L1238-26",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=77.0, lab_size_jump=0.84m2, lab_yaw_jump=5.2deg, dist=29.6m"
+  },
+  {
+    "ep": "01-size-L1182-8",
+    "root_cause": "LBL",
+    "evidence": "size: lab_size_jump=11.27m2, lab_yaw_jump=4.9deg, pts_med=615.0, iou=0.57"
+  },
+  {
+    "ep": "04-id-P20162-23",
+    "root_cause": "LBL",
+    "evidence": "id: side=P, pts_med=286.0>=5, other_ids=2, dist=19.1m"
+  },
+  {
+    "ep": "01-yaw-L1416-50",
+    "root_cause": "MDL",
+    "evidence": "yaw: pts_med=35.5, lab_size_jump=1.23m2, lab_yaw_jump=6.9deg, iou=0.67, score=0.71"
+  },
+  {
+    "ep": "04-id-L1287-23",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=558.0, lab_size_jump=1.23m2, lab_yaw_jump=6.2deg, dist=18.6m"
+  },
+  {
+    "ep": "01-id-P20210-38",
+    "root_cause": "LBL",
+    "evidence": "id: side=P, pts_med=49.0>=5, other_ids=2, dist=29.5m"
+  },
+  {
+    "ep": "04-id-L1183-21",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=0.0, lab_size_jump=0.36m2, lab_yaw_jump=2.6deg, dist=19.6m"
+  },
+  {
+    "ep": "01-id-L1183-12",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=111.0, lab_size_jump=0.65m2, lab_yaw_jump=3.6deg, dist=33.1m"
+  },
+  {
+    "ep": "02-id-L1221-24",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=24.0, lab_size_jump=0.09m2, lab_yaw_jump=15.0deg, dist=36.9m"
+  },
+  {
+    "ep": "03-id-L1259-51",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=148.0, lab_size_jump=0.84m2, lab_yaw_jump=0.6deg, dist=28.2m"
+  },
+  {
+    "ep": "04-id-L1183-25",
+    "root_cause": "MDL",
+    "evidence": "id: side=L, pts_med=153.0, lab_size_jump=1.15m2, lab_yaw_jump=0.8deg, dist=28.2m"
+  },
+  {
+    "ep": "03-miss-L1248-21",
+    "root_cause": "PRC",
+    "evidence": "near_gap=True, co_eps=83, type=miss, pts_med=0.0, dist=38.5m"
+  },
+  {
+    "ep": "04-miss-L1204-10",
+    "root_cause": "SNS",
+    "evidence": "miss: pts_med=0.0<=2, dist=48.3m>=45m, n_frames=6"
+  },
+  {
+    "ep": "04-miss-L1221-32",
+    "root_cause": "MDL",
+    "evidence": "miss: pts_med=53.0>=5, dist=46.9m, lab_size_jump=1.28m2, lab_yaw_jump=3.0deg"
+  },
+  {
+    "ep": "03-miss-L1363-46",
+    "root_cause": "SNS",
+    "evidence": "miss: pts_med=0.0<=2, dist=53.5m>=45m, n_frames=4"
+  },
+  {
+    "ep": "03-miss-L1259-48",
+    "root_cause": "LBL",
+    "evidence": "miss: pts_med=0.0, dist=19.7m, lab_size_jump=0.84m2, lab_yaw_jump=1.8deg"
+  },
+  {
+    "ep": "05-miss-L1493-42",
+    "root_cause": "SNS",
+    "evidence": "miss: pts_med=0.0<=2, dist=45.2m>=45m, n_frames=4"
+  },
+  {
+    "ep": "05-fp-P20027-10",
+    "root_cause": "LBL",
+    "evidence": "fp: pts_med=1169.0>=5, score=0.95>=0.45, dist=10.6m, n_frames=5"
+  },
+  {
+    "ep": "03-fp-P20159-22",
+    "root_cause": "PRC",
+    "evidence": "near_gap=True, co_eps=87, type=fp, pts_med=22.0, dist=56.8m"
+  },
+  {
+    "ep": "03-fp-P20124-22",
+    "root_cause": "PRC",
+    "evidence": "near_gap=True, co_eps=93, type=fp, pts_med=110.5, dist=39.8m"
+  },
+  {
+    "ep": "04-miss-L1252-18",
+    "root_cause": "MDL",
+    "evidence": "miss: pts_med=0.0>=5, dist=40.2m, lab_size_jump=1.02m2, lab_yaw_jump=4.5deg"
+  },
+  {
+    "ep": "03-miss-L1334-39",
+    "root_cause": "LBL",
+    "evidence": "miss: pts_med=0.0, dist=29.3m, lab_size_jump=0.53m2, lab_yaw_jump=2.0deg"
+  },
+  {
+    "ep": "02-miss-L1221-15",
+    "root_cause": "MDL",
+    "evidence": "miss: pts_med=67.0>=5, dist=19.5m, lab_size_jump=0.30m2, lab_yaw_jump=47.0deg"
+  },
+  {
+    "ep": "03-miss-L1259-22",
+    "root_cause": "PRC",
+    "evidence": "near_gap=True, co_eps=115, type=miss, pts_med=0.0, dist=60.5m"
+  },
+  {
+    "ep": "01-miss-L1239-24",
+    "root_cause": "MDL",
+    "evidence": "miss: pts_med=420.0>=5, dist=11.9m, lab_size_jump=0.60m2, lab_yaw_jump=10.9deg"
+  },
+  {
+    "ep": "01-fp-P20006-0",
+    "root_cause": "LBL",
+    "evidence": "fp: pts_med=312.5>=5, score=0.97>=0.45, dist=25.3m, n_frames=6"
+  },
+  {
+    "ep": "04-miss-L1201-8",
+    "root_cause": "PRC",
+    "evidence": "near_gap=True, co_eps=26, type=miss, pts_med=0.0, dist=20.1m"
+  }
+]

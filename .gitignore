@@ -1,6 +1,7 @@
-student_pack
-data
-local
+student_pack/
+data/
+local/
+.work/
 gold
 coach_*
 *truth*
