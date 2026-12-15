@@ -2,7 +2,7 @@
   {
     "ep": "02-id-L1313-46",
     "root_cause": "MDL",
-    "evidence": "id: side=L, pts_med=21.0, lab_size_jump=0.29m2, lab_yaw_jump=21.0deg, dist=40.5m"
+    "evidence": "id 1 frame (f46–f46) trên track nhãn 1313 dài 12 frame; điểm LiDAR trong hộp trung vị 21, nhỏ nhất 21; cách xe 40.55 m; không sát khoảng đứt; tốc độ 1.366 m/s; score 0.651; IoU 0.582; ID bên kia 20201/20220; nhảy l×w nhãn 0.29 m²; nhảy hướng nhãn 21°; 2 episode khác cùng khoảng frame. Tạm MDL (alt: SNS) — đã loại SNS vì pts_min=21 > 1 tại frame đổi ID; kiểm thêm v1 có đổi ID ở f46 không."
   },
   {
     "ep": "05-yaw-L1184-6",
@@ -27,7 +27,7 @@
   {
     "ep": "02-yaw-L1142-6",
     "root_cause": "MDL",
-    "evidence": "yaw: pts_med=37.0, lab_size_jump=0.34m2, lab_yaw_jump=8.7deg, iou=0.80, score=0.81"
+    "evidence": "yaw 1 frame (f6–f6) trên track nhãn 1142 dài 4 frame; điểm LiDAR trong hộp trung vị 37, nhỏ nhất 37; cách xe 30.85 m; không sát khoảng đứt; tốc độ 0.282 m/s; score 0.809; IoU 0.797; ID bên kia 20058; nhảy l×w nhãn 0.34 m²; nhảy hướng nhãn 8.7°; lwh nhãn 2.3×0.83×1.54; lwh dự đoán 2.38×0.79×1.57; class nhãn 4 / dự đoán 4; 11 episode khác cùng khoảng frame. MDL: nhãn ổn định (size 0.34 m², yaw 8.7°), lwh nhãn ≈ lwh dự đoán, cùng class 4; alt: LBL bị loại vì không có cú nhảy > 45°."
   },
   {
     "ep": "04-cls-L1268-20",
@@ -51,8 +51,8 @@
   },
   {
     "ep": "05-cls-L1447-33",
-    "root_cause": "MDL",
-    "evidence": "cls: pts_med=62.0, lab_size_jump=1.08m2, lab_yaw_jump=3.2deg, iou=0.83, score=0.85"
+    "root_cause": "LBL",
+    "evidence": "cls 1 frame (f33–f33) trên track nhãn 1447 dài 5 frame; điểm LiDAR trong hộp trung vị 62, nhỏ nhất 62; cách xe 62.79 m; không sát khoảng đứt; tốc độ 13.056 m/s; score 0.848; IoU 0.83; ID bên kia 20338; nhảy l×w nhãn 1.08 m²; nhảy hướng nhãn 3.2°; lwh nhãn 4.6×2.27×2.28; lwh dự đoán 4.58×2.26×2.22; class nhãn 2 / dự đoán 1; 11 episode khác cùng khoảng frame. Tạm LBL (alt: MDL): hộp 4.6×2.27 m chạy 13 m/s giống class 1 như v2 dự đoán, không giống class 2 của nhãn; kiểm: class nhãn của track 1447 ở 4 frame còn lại, nếu là 1 thì LBL chắc chắn."
   },
   {
     "ep": "01-id-L1379-50",
@@ -76,8 +76,8 @@
   },
   {
     "ep": "04-id-P20162-23",
-    "root_cause": "LBL",
-    "evidence": "id: side=P, pts_med=286.0>=5, other_ids=2, dist=19.1m"
+    "root_cause": "MDL",
+    "evidence": "id 1 frame (f23–f23) trên track dự đoán 20162 dài 6 frame; điểm LiDAR trong hộp trung vị 286, nhỏ nhất 286; cách xe 19.08 m; không sát khoảng đứt; score 0.936; IoU 0.749; ID bên kia 1287/1289; 40 episode khác cùng khoảng frame. Tạm MDL (alt: LBL tách track): nhãn 1287 và 1289 cùng tồn tại ở f23 và 04-id-L1287-23 đổi ID cùng frame, tức tracker v2 nhảy giữa 2 vật thật, không phải nhãn bị tách; kiểm: xác nhận 1287/1289 cùng hiện diện ở f22–f24."
   },
   {
     "ep": "01-yaw-L1416-50",
@@ -102,7 +102,7 @@
   {
     "ep": "01-id-L1183-12",
     "root_cause": "MDL",
-    "evidence": "id: side=L, pts_med=111.0, lab_size_jump=0.65m2, lab_yaw_jump=3.6deg, dist=33.1m"
+    "evidence": "id 1 frame (f12–f12) trên track nhãn 1183 dài 52 frame; điểm LiDAR trong hộp trung vị 111, nhỏ nhất 111; cách xe 33.08 m; không sát khoảng đứt; tốc độ 12.159 m/s; score 0.939; IoU 0.865; ID bên kia 20020/20078; nhảy l×w nhãn 0.65 m²; nhảy hướng nhãn 3.6°; 5 episode khác cùng khoảng frame. MDL: 111 điểm, IoU 0.865, nhãn ổn định trên track 52 frame, không sát khoảng đứt; alt: PRC bị loại; kiểm v1 tại f12."
   },
   {
     "ep": "02-id-L1221-24",
@@ -127,7 +127,7 @@
   {
     "ep": "04-miss-L1204-10",
     "root_cause": "SNS",
-    "evidence": "miss: pts_med=0.0<=2, dist=48.3m>=45m, n_frames=6"
+    "evidence": "miss 6 frame (f10–f15) trên track nhãn 1204 dài 8 frame; điểm LiDAR trong hộp trung vị 0, nhỏ nhất 0; cách xe 48.32 m; không sát khoảng đứt; tốc độ 0.206 m/s; nhảy l×w nhãn 4.86 m²; nhảy hướng nhãn 3.8°; 34 episode khác cùng khoảng frame. Tạm SNS theo luật phân xử (pts≤2 và dist≥45 m xét trước LBL), alt: LBL vì nhảy l×w nhãn 4.86 m² > 2.0; kiểm: số điểm ở 2 frame ngoài episode (f8–f9) và frame xảy ra cú nhảy kích thước."
   },
   {
     "ep": "04-miss-L1221-32",
@@ -152,7 +152,7 @@
   {
     "ep": "05-fp-P20027-10",
     "root_cause": "LBL",
-    "evidence": "fp: pts_med=1169.0>=5, score=0.95>=0.45, dist=10.6m, n_frames=5"
+    "evidence": "fp 5 frame (f10–f14) trên track dự đoán 20027 dài 17 frame; điểm LiDAR trong hộp trung vị 1169, nhỏ nhất 1117; cách xe 10.61 m; không sát khoảng đứt; score 0.948; 23 episode khác cùng khoảng frame. LBL: vật thật (pts_min 1117, score 0.948, 10.6 m) bị bỏ trống nhãn ở f10–f14 trong khi track dự đoán dài 17 frame khớp nhãn ở các frame khác; alt: MDL bị loại vì có đủ điểm; đề xuất thêm nhãn nội suy f10–f14 (P3)."
   },
   {
     "ep": "03-fp-P20159-22",
@@ -176,8 +176,8 @@
   },
   {
     "ep": "02-miss-L1221-15",
-    "root_cause": "MDL",
-    "evidence": "miss: pts_med=67.0>=5, dist=19.5m, lab_size_jump=0.30m2, lab_yaw_jump=47.0deg"
+    "root_cause": "LBL",
+    "evidence": "miss 6 frame (f15–f23) trên track nhãn 1221 dài 12 frame; điểm LiDAR trong hộp trung vị 67, nhỏ nhất 26; cách xe 19.49 m; không sát khoảng đứt; tốc độ 1.058 m/s; nhảy l×w nhãn 0.3 m²; nhảy hướng nhãn 47°; 20 episode khác cùng khoảng frame. Tạm LBL theo luật phân xử (nhảy hướng nhãn 47° > 45°), alt: MDL vì vật luôn thấy rõ (pts_min 26, 19.5 m); kiểm: cú nhảy 47° có rơi trong f15–f23 không; cùng track có 02-id-L1221-24."
   },
   {
     "ep": "03-miss-L1259-22",

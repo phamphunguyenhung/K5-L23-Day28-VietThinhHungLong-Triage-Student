@@ -43,4 +43,14 @@ Tổng gộp 5 sequence: v1 `83,4% (5683/6816)`, v2 `79,8% (5438/6816)` (`-3,6 �
 
 ## Lát làm thay đổi kết luận (so với xu hướng gộp)
 
-**Class 2**: v1 `91,0% (202/222)` → v2 `91,0% (202/222)` (chênh `+0,0 đpt`).
+**Class 5**: v1 `84,5% (441/522)` → v2 `44,3% (231/522)` (chênh `-40,2 đpt`). v2 mất 245 TP so với v1 (5683 → 5438); riêng class 5 mất 210 TP, tức `85,7% (210/245)` phần suy giảm.
+
+**Bỏ class 5 (class 1–4)**: v1 `83,3% (5242/6294)` → v2 `82,7% (5207/6294)` (chênh `-0,6 đpt`).
+
+Kết luận "v2 giảm 3,6 đpt" là một hồi quy tập trung ở class 5. Ở class 1–4 v2 chỉ giảm 0,6 đpt, còn class 2 và 3 không đổi (`91,0% (202/222)`, `80,6% (125/155)`).
+
+## Phân tích theo thời gian và khoảng đứt dữ liệu
+
+- **Gần / xa khoảng đứt**: v2 giảm `-3,7 đpt` (1127/1274 → 1080/1274) và `-3,6 đpt` (4556/5542 → 4358/5542). Hai mức gần bằng nhau, nên khoảng đứt dữ liệu (PRC) không giải thích được phần suy giảm ở mức gộp. Lát gần khoảng đứt còn có recall cao hơn lát xa ở cả hai bản.
+- **Vị trí trong sequence**: recall v1 giảm dần từ đầu đến cuối sequence (88,0% → 83,2% → 76,9%), và v2 cũng vậy. Xu hướng này có sẵn từ v1, không do v2 gây ra. Phần v2 kém hơn v1 nhỏ nhất ở cuối sequence (`-2,2 đpt`, 1448/1884 → 1406/1884).
+- **Số điểm LiDAR**: lát `< 8 điểm` thấp ở cả hai bản (8,2% → 8,0%), là giới hạn cảm biến chung. Lát `> 20 điểm` giảm `-4,5 đpt`: v2 bỏ sót cả vật thấy rõ, nghiêng về MDL.
