@@ -15,7 +15,7 @@
 
 - `python check_setup.py` báo `Sẵn sàng.` sau khi giải nén `student_pack.zip`.
 - Đã kiểm chứng toàn bộ bộ validator (`d28_validate_triage.py`, `d28_validate_fixes.py`, `d28_validate_submission.py`) và `pytest -q`.
-- Bài học chính: Không được quy kết nguyên nhân gốc chỉ từ một tín hiệu đơn lẻ hoặc dùng match của v2 để sửa nhãn; mọi quyết định Hold/Release đều phải tách riêng phần suy giảm do mô hình (`MDL`: 21/40, IDSW 49→94), lỗi nhãn (`LBL`: 10/40), lỗi pipeline ego-pose (`PRC`: 6/40, 12 gaps) và giới hạn cảm biến (`SNS`: 3/40).
+- Bài học chính: Không được quy kết nguyên nhân gốc chỉ từ một tín hiệu đơn lẻ hoặc dùng match của v2 để sửa nhãn; mọi quyết định Hold/Release đều phải tách riêng phần suy giảm do mô hình (`MDL`: 20/40, IDSW 49→94), lỗi nhãn (`LBL`: 11/40), lỗi pipeline ego-pose (`PRC`: 6/40, 12 gaps) và giới hạn cảm biến (`SNS`: 3/40) — trong đó rà soát chéo (`phan_bien_P1.md`) đã cho thấy không được gán nhãn theo `type` máy móc (ví dụ 2 ID nhãn nối tiếp là `LBL`, nhưng 2 ID nhãn cùng tồn tại là `MDL`).
 
 ## Exit ticket (3 câu)
 

@@ -18,7 +18,7 @@
 - **Cách kiểm:** chạy validator ở trên, rồi đối chiếu từng dòng của `fixes.csv` với số `pts` và `dist` của track tương ứng. Tôi cũng đếm lại số thao tác theo sequence.
 - **Điều đã học:**
   - Sửa nhãn chỉ giải thích được một phần suy giảm. Recall gộp giảm `-3,59` đpt (`83,38%` → `79,78%`, tức `5683/6816` → `5438/6816`). Riêng **Class 5** tụt `-40,2` đpt (`441/522` → `231/522`) và chiếm `210/245 = 85,7%` số TP bị mất. IDSW tăng `49 → 94`. Đây là lỗi của mô hình, không thể sửa bằng nhãn.
-  - Mẫu 40/1009 episode chỉ mô tả v2 và được lấy mẫu có ưu tiên, nên nhóm chưa đủ chứng cứ để quy tỷ trọng suy giảm cho từng nguyên nhân (`MDL=21`, `LBL=10`, `PRC=6`, `SNS=3`). Vì thế nên làm sạch nhãn bằng bằng chứng độc lập với v2 rồi chạy lại đánh giá ghép cặp v1/v2.
+  - Mẫu 40/1009 episode chỉ mô tả v2 và được lấy mẫu có ưu tiên, nên nhóm chưa đủ chứng cứ để quy tỷ trọng suy giảm cho từng nguyên nhân (`MDL=20`, `LBL=11`, `PRC=6`, `SNS=3`). Vì thế nên làm sạch nhãn bằng bằng chứng độc lập với v2 rồi chạy lại đánh giá ghép cặp v1/v2.
   - `fixes.csv` có giới hạn rõ: chỉ xóa hoặc đổi kích thước, không thêm hộp thiếu. Lỗi thiếu nhãn phải xử lý ở bước QC riêng.
 - **Chưa có kết quả:** mức cải thiện chất lượng nhãn đang chờ coach chấm sau mốc phút 110.
 
